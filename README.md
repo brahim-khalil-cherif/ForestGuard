@@ -33,7 +33,6 @@
 
 ---
 
-surement history with CSV export, and the alerts list</i></p>
 
 
 ## ⚙️ 03. HOW IT WORKS
