@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion | FORESTGUARD</title>
+<style>
+:root{--bg:#0A1A14;--ink:#EAF3ED;--muted:#8FA89A;--line:#1f3d2f;--green:#2E9E57;--dark:#07130e;--red:#ff8083;-amber:#F2B705;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;fontfamily:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.brand{background:var(--dark);color:#f3f7f2;padding:48px;display:flex;flex-direction:column;justify-content:spacebetween}
+.logo{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;borderradius:12px;background:#2c714b;display:grid;place-items:center;font-size:23px}
+.logo strong{letter-spacing:1.2px}.brand h2{font-size:34px;line-height:1.15;letter-spacing:-.8px;maxwidth:15ch;margin:0 0 14px}
+.brand p{color:#a6b8aa;max-width:38ch;line-height:1.6;margin:0}.brand small{color:#84998b;font-size:12px}
+.pane{display:grid;place-items:center;padding:32px}
+form{width:100%;max-width:360px}form h1{font-size:26px;margin:0 0 6px;letter-spacing:-.6px}.sub{color:var(-muted);font-size:14px;margin:0 0 26px}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px}
+.field{position:relative}input[type=text],input[type=password]{width:100%;padding:12px 13px;border:1px solid var(-line);border-radius:9px;font:inherit;background:#0F261C;color:var(--ink)}
+.field button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(-green);font-weight:700;font-size:13px;padding:8px;cursor:pointer;border-radius:6px}
+input:focus-visible,button:focus-visible,.check input:focus-visible{outline:3px solid var(--amber);outlineoffset:1px}
+.check{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:13px;color:var(--muted)}
+.submit{width:100%;margin-top:22px;padding:13px;border:0;border-radius:9px;background:var(-green);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}.err{min-height:20px;margin-top:14px;font-size:13px;color:var(--red)}
+@media(max-width:800px){body{grid-template-columns:1fr}.brand{padding:24px;gap:18px}.brand h2{font-size:24px}.brand p,.brand small{display:none}}
+</style></head><body>
+<section class="brand"><div class="logo"><div class="mark"> </div><strong>FORESTGUARD</strong></div>
+<div><h2>Surveillez la forêt, détectez le feu tôt.</h2><p>Accès réservé aux administrateurs et opérateurs du site de surveillance.</p></div><small>Prototype pédagogique · ISET Charguia</small></section>
+<section class="pane"><form id="f" novalidate>
+<h1>Se connecter</h1><p class="sub">Entrez vos identifiants pour ouvrir le centre de supervision.</p>
+<label for="u">Identifiant</label><input id="u" type="text" autocomplete="username" required autofocus>
+<label for="p">Mot de passe</label><div class="field"><input id="p" type="password" autocomplete="current-password" required><button type="button" id="t" aria-label="Afficher le mot de passe">Afficher</button></div>
+<label class="check"><input type="checkbox" id="r"> Rester connecté 7 jours</label>
+<button class="submit" id="b">Se connecter</button><div class="err" id="e" role="alert" aria-live="polite"></div>
+</form></section>
+<script>
+const $=id=>document.getElementById(id);
+$('t').onclick=()=>{const s=$('p').type==='password';$('p').type=s?'text':'password';$('t').textContent=s?'Masquer':'Afficher'};
+$('f').onsubmit=async ev=>{ev.preventDefault();$('e').textContent='';
+if(!$('u').value||!$('p').value){$('e').textContent='Renseignez votre identifiant et votre mot de passe.';return}
+$('b').disabled=true;$('b').textContent='Connexion…';
+try{const r=await fetch('/api/login',{method:'POST',headers:{'ContentType':'application/json'},body:JSON.stringify({username:$('u').value,password:$('p').value,remember:$('r').checked} )});
+const d=await r.json();if(r.ok)location.href='/';else $('e').textContent=d.error||'Connexion impossible.'}
+catch{$('e').textContent='Serveur injoignable. Vérifiez que le Raspberry Pi est allumé.'}
+$('b').disabled=false;$('b').textContent='Se connecter'};
+</script></body></html>

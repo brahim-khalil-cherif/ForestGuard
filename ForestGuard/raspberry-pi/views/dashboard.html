@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORESTGUARD | Centre de supervision</title>
+<script src="/vendor/three.min.js"></script>
+<style>
+:root{--bg:#eef2ed;--surface:#fff;--ink:#17251d;--muted:#78867c;--line:#e3e9e2;--green:#246b45;--green2:#dff0e4;-amber:#d58b22;--red:#d84b4b;--shadow:0 8px 28px #203b2910}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sansserif}
+button{font:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:238px 1fr}
+aside{background:#14291f;color:#f3f7f2;padding:25px 17px;display:flex;flex-direction:column;min-height:100vh}
+.logo{display:flex;align-items:center;gap:11px;padding:0 9px 30px;border-bottom:1px solid #ffffff19}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:#2c714b;display:grid;place-items:center;fontsize:21px}
+.logo strong{font-size:16px;letter-spacing:1.2px}.logo small{display:block;font-size:9px;color:#a6b8aa;letterspacing:1.6px;margin-top:3px}
+.nav-label{font-size:9px;letter-spacing:1.7px;color:#84998b;font-weight:800;padding:25px 11px 10px}
+nav{display:grid;gap:5px}.nav-item{border:0;background:transparent;color:#b7c6bb;text-align:left;padding:12px 13px;border-radius:9px;font-size:12px;display:flex;align-items:center;gap:11px}
+.nav-item .ico{width:19px;text-align:center;font-size:15px}.nav-item.selected{background:#28583d;color:white;fontweight:700}
+.side-bottom{margin-top:auto;border-top:1px solid #ffffff19;padding:17px 9px 0;font-size:10px;color:#a8b8ac;lineheight:1.7}
+.online{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55d88a;margin-right:6px}
+main{padding:25px 29px 30px;max-width:1800px;width:100%;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:16px}
+.eyebrow{font-size:10px;color:var(--muted);letter-spacing:1.4px;font-weight:800;text-transform:uppercase}
+h1{font-size:24px;margin:5px 0 0;letter-spacing:-.6px}
+.header-right{display:flex;align-items:center;gap:10px}.date{font-size:11px;color:var(-muted);background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:9px}
+.live{background:#e1f3e7;color:#246b45;padding:9px 12px;border-radius:8px;font-size:10px;font-weight:800;letterspacing:.6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px 17px;box-shadow:var(-shadow)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.staticon{width:30px;height:30px;border-radius:9px;background:#eff5ef;display:grid;place-items:center;font-size:15px}
+.stat strong{display:block;font-size:25px;letter-spacing:-.8px;margin:12px 0 4px}.stat small{fontsize:10px;color:var(--muted)}
+.content{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.85fr);gap:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;box-shadow:var(-shadow);overflow:hidden}
+.card-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justifycontent:space-between;gap:10px}
+.card-head h2{font-size:13px;margin:0}.card-head p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.pill{font-size:9px;font-weight:800;letter-spacing:.6px;padding:6px 8px;borderradius:6px;background:#e8f4eb;color:#246b45}
+.map-wrap{position:relative;height:430px;background:#dce8d9;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map-overlay{position:absolute;left:14px;top:14px;background:#ffffffed;border:1px solid #dce5d9;borderradius:9px;padding:10px 12px;font-size:10px;box-shadow:0 4px 14px #203b2915}
+.map-overlay b{display:block;font-size:11px;margin-bottom:4px}.map-overlay span{color:var(--muted)}
+.map-tools{position:absolute;right:13px;top:13px;display:grid;gap:6px}
+.map-tools button{border:1px solid #dce5d9;background:#fff;borderradius:8px;width:34px;height:34px;color:#33483a;font-weight:700}
+.map-caption{position:absolute;bottom:12px;left:13px;background:#ffffffed;border-radius:8px;padding:8px 10px;fontsize:9px;color:#5b6d60}
+.right-stack{display:grid;gap:15px;align-content:start}
+.node-card{padding:15px 16px}
+.node-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.node-name{font-size:12px;font-weight:800}.node-state{font-size:9px;color:#28764a;background:#e5f3e9;borderradius:20px;padding:5px 8px;font-weight:800}
+.node-info{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.node-info div{background:#f5f8f4;border-radius:8px;padding:10px}.node-info small{display:block;color:var(-muted);font-size:9px;margin-bottom:5px}.node-info b{font-size:13px}
+.signal{height:5px;background:#e8eee8;border-radius:5px;margin-top:12px;overflow:hidden}.signal i{display:block;width:82%;height:100%;background:#4a9c67;border-radius:5px}
+.events{padding:2px 16px 10px}
+.event{display:grid;grid-template-columns:28px 1fr auto;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #edf0ec}
+.event:last-child{border:0}.event-icon{width:27px;height:27px;borderradius:8px;background:#f2f5f0;display:grid;place-items:center;font-size:12px}
+.event b{font-size:10px;display:block}.event small{font-size:9px;color:var(--muted);display:block;margintop:3px}.event time{font-size:9px;color:var(--muted)}
+.bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-top:15px}
+.controls{padding:15px 17px}.control-row{display:flex;align-items:center;justify-content:spacebetween;gap:12px;margin:9px 0}
+.control-row span{font-size:11px;color:#58685d}.control-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.mode{border:1px solid var(--line);background:#f7f9f6;color:#5c6b60;border-radius:7px;padding:7px 10px;fontsize:9px;font-weight:800}
+.mode.active{background:#e1f1e5;border-color:#9ac9a6;color:#246b45}
+.mode[data-mode="VIGILANCE"].active{background:#fff3d8;color:#94600c;border-color:#e9c879}
+.mode[data-mode="ALERTE"].active,.mode[data-mode="DANGER"].active{background:#fde8e6;color:#b83e3e;bordercolor:#efb3ae}
+.action{border:0;background:#246b45;color:#fff;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:800}
+.action.secondary{background:#edf3ed;color:#31553d}
+.footer-note{font-size:9px;color:var(--muted);margin-top:12px}
+.log{padding:15px 17px}.log-line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;borderbottom:1px solid #edf0ec;font-size:10px}.log-line:last-child{border:0}.log-line span{color:var(--muted)}
+@media(max-width:1000px){.app{grid-template-columns:190px 1fr}main{padding:20px}.content{grid-templatecolumns:1fr}.right-stack{grid-template-columns:1fr 1fr}.map-wrap{height:390px}}
+@media(max-width:700px){.app{display:block}aside{min-height:auto;padding:12px 14px;display:block}.logo{padding:0 4px 10px;border:0}.nav-label,.side-bottom{display:none}nav{display:flex;overflow:auto;margin-top:9px}.navitem{white-space:nowrap;padding:9px 10px;font-size:10px}.nav-item .ico{display:none}main{padding:17px 12px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:12px}.stat strong{fontsize:21px}.content,.bottom{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr}.mapwrap{height:330px}header{align-items:flex-start}.date{display:none}h1{font-size:20px}}
+</style>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<div class="app">
+<aside>
+<div class="logo"><div class="logo-mark"> </div><div><strong>FORESTGUARD</strong><small>ENVIRONMENTAL INTELLIGENCE</small></div></div>
+<div class="nav-label">ESPACE DE TRAVAIL</div>
+<nav>
+<button class="nav-item selected" data-page="home"><span class="ico">▦</span>Vue générale</button>
+<button class="nav-item" data-page="map"><span class="ico">⌖</span>Carte forestière</button>
+<button class="nav-item" data-page="nodes"><span class="ico">◉</span>Équipements</button>
+<button class="nav-item" data-page="history"><span class="ico">▤</span>Historique</button><button class="navitem" data-page="alerts"><span class="ico">⚠</span>Alertes</button><button class="nav-item" data-page="users" dataadmin><span class="ico">☺</span>Utilisateurs</button><button class="nav-item" data-page="audit" data-admin><span class="ico">☰</span>Journal d'audit</button>
+</nav>
+<div class="nav-label">SYSTÈME</div>
+<nav><button class="nav-item" data-page="settings"><span class="ico">⚙</span>Paramètres</button><button class="nav-item" data-page="about"><span class="ico">ⓘ</span>À propos du projet</button></nav>
+<div class="side-bottom"><div id="who" style="color:#fff;font-weight:700;font-size:11px"></div><button id="logout" class="nav-item" style="padding:6px 0;font-size:11px;color:#f0b3ae">⏻ Déconnexion</button><span class="online"> </span>Passerelle connectée<br>Prototype pédagogique · ForestGuard v1.0</div>
+</aside>
+<main>
+<div id="v-home" class="view">
+<header><div><div class="eyebrow">Surveillance environnementale / Tableau de bord</div><h1>Centre de supervision</h1></div><div class="header-right"><div class="date" id="date">Mardi 17 novembre 2026</div><div class="live" id="liveTag">● EN DIRECT</div></div></header>
+<section class="stats">
+<div class="stat"><div class="stat-top">Température ambiante <span class="stat-icon">🌡</span></div><strong id="temp">26.8 °C</strong><small id="tempNote">Valeur normale</small></div>
+<div class="stat"><div class="stat-top">Humidité relative <span class="stat-icon"> </span></div><strong id="hum">48 %</strong><small id="humNote">Conditions favorables</small></div>
+<div class="stat"><div class="stat-top">Détection incendie <span class="stat-icon">♨</span></div><strong id="flame">Aucune</strong><small id="flameNote">Aucun signal de flamme</small></div>
+<div class="stat"><div class="stat-top">Liaison Wi-Fi <span class="stat-icon">⌁</span></div><strong id="link">Active</strong><small id="linkNote">ESP32 → Raspberry Pi (HTTP)</small></div>
+</section>
+<section class="content">
+<div class="card">
+<div class="card-head"><div><h2>Représentation du site forestier</h2><p>Vue 3D interactive · Nœud de surveillance et zone protégée</p></div><span class="pill">SITE FG-001</span></div>
+  <div class="map-wrap"><canvas id="scene"></canvas>
+   <div class="map-overlay"><b>Zone forestière Nord</b><span>1 nœud · 1 passerelle · 3 capteurs</span></div>
+   <div class="map-tools"><button id="zoomIn">+</button><button id="zoomOut">−</button><button id="reset">⌖</button></div>
+   <div class="map-caption">Glisser pour tourner · Molette ou +/- pour zoomer</div>
+  </div>
+ </div>
+ <div class="right-stack">
+  <div class="card">
+   <div class="card-head"><div><h2>État du nœud IoT</h2><p>Unité de surveillance principale</p></div><span class="pill" id="nodeStatus">EN LIGNE</span></div>
+   <div class="node-card"><div class="node-top"><span class="node-name">Nœud FG-NODE-01</span><span style="fontsize:17px"> </span></div>
+    <div class="node-info"><div><small>Microcontrôleur</small><b>ESP32</b></div><div><small>Communication</small> <b>Wi-Fi</b></div><div><small>Capteur climatique</small><b>DHT11</b></div><div><small>Détection feu</small><b>KY026</b></div><div><small>Détection présence</small><b>HC-SR505 / PIR</b></div><div><small>Actionneur</small> <b>Buzzer</b></div></div>
+    <div class="signal"><i id="signalBar"></i></div><div style="font-size:9px;color:#78867c;margin-top:6px">Qualité du signal radio estimée : <b id="signalText">82 %</b></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="card-head"><div><h2>Activité récente</h2><p>Journal des événements simulés</p></div><span class="pill">LIVE</span></div>
+   <div class="events" id="events">
+    <div class="event"><div class="event-icon">✓</div><div><b>Système initialisé</b><small>Passerelle disponible</small></div><time>10:00</time></div>
+    <div class="event"><div class="event-icon">⌁</div><div><b>Paquet LoRa reçu</b><small>Données du nœud FG-NODE01</small></div><time>10:01</time></div>
+    <div class="event"><div class="event-icon">🌡</div><div><b>Mesures actualisées</b><small>DHT11 · température et humidité</small></div><time>10:02</time></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="bottom">
+ <div class="card controls"><div class="card-head" style="padding:0 0 10px;border:0"><div><h2>Console de simulation</h2><p>Tester les différents scénarios de fonctionnement</p></div><span class="pill">MANUEL / AUTO</span></div>
+  <div class="control-row"><span>Scénario d'alerte</span><div class="control-buttons"><button class="mode active" data-mode="NORMAL">NORMAL</button><button class="mode" data-mode="VIGILANCE">VIGILANCE</button><button class="mode" data-mode="ALERTE">ALERTE</button><button class="mode" data-mode="DANGER">DANGER</button></div></div>
+  <div class="control-row"><span>Défilement automatique des scénarios</span><button class="action secondary" id="auto">Désactivé</button></div>
+  <div class="control-row"><span>Buzzer de l'ESP32 (commande réelle)</span><button class="action secondary" id="buzzer">Tester le buzzer</button></div>
+  <div class="control-row"><span>Source des données</span><button class="action secondary" id="src">Revenir aux mesures réelles</button></div><div class="footer-note">Les boutons de scénario passent en mode démo (valeurs simulées) jusqu'au retour aux mesures réelles.</div>
+ </div>
+ <div class="card log"><div class="card-head" style="padding:0 0 9px;border:0"><div><h2>Transmission des données</h2><p>Flux de communication illustratif</p></div></div>
+  <div class="log-line"><b>ESP32 → Wi-Fi (HTTP)</b><span>Trame capteur</span></div><div class="log-line"><b>Wi-Fi → Raspberry Pi</b><span id="packetState">En attente</span></div><div class="log-line"><b>Raspberry Pi → Dashboard</b> <span>Affichage actualisé</span></div><div class="log-line"><b>Fréquence de mise à jour</b><span>2 secondes (démo) </span></div>
+ </div>
+</section>
+</div>
+<div id="v-map" hidden></div><div class="view" id="v-nodes" hidden></div><div class="view" id="v-history" hidden> </div><div class="view" id="v-alerts" hidden></div><div class="view" id="v-users" hidden></div><div class="view" id="v-audit" hidden></div><div class="view" id="v-settings" hidden></div><div class="view" id="v-about" hidden> </div>
+</main>
+</div>
+<script>
+(() => {
+  const scenarios = {
+    NORMAL: {t:'26.8 °C', h:'48 %', f:'Aucune', tn:'Valeur normale', hn:'Conditions favorables', fn:'Aucun signal de flamme', signal:82},
+    VIGILANCE: {t:'37.2 °C', h:'24 %', f:'Aucune', tn:'Température élevée', hn:'Humidité faible', fn:'Surveillance renforcée', signal:76},
+    ALERTE: {t:'31.5 °C', h:'39 %', f:'Détectée', tn:'Écart de température', hn:'Humidité à surveiller', fn:'Signal du capteur détecté', signal:68},
+    DANGER: {t:'39.0 °C', h:'22 %', f:'Détectée', tn:'Température critique', hn:'Air très sec', fn:'Alerte incendie simulée', signal:61}
+  };
+  let mode='NORMAL', auto=false, timer=null;
+  function addDemoEvent(title, desc, icon) {
+    const box=document.getElementById('events'), el=document.createElement('div');
+    el.className='event';
+    const now=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    el.innerHTML='<div class="event-icon">'+icon+'</div><div><b>'+title+'</b><small>'+desc+'</small></div><time>'+now+'</time>';
+    box.prepend(el); while(box.children.length>4) box.lastChild.remove();
+  }
+  function setMode(m) {
+    mode=m; const d=scenarios[m];
+    document.getElementById('temp').textContent=d.t;
+    document.getElementById('hum').textContent=d.h;
+    document.getElementById('flame').textContent=d.f;
+    document.getElementById('tempNote').textContent=d.tn;
+    document.getElementById('humNote').textContent=d.hn;
+    document.getElementById('flameNote').textContent=d.fn;
+    document.getElementById('signalBar').style.width=d.signal+'%';
+    document.getElementById('signalText').textContent=d.signal+' %';
+    document.getElementById('nodeStatus').textContent=m==='DANGER'?'ALERTE':m==='NORMAL'?'EN LIGNE':'SURVEILLANCE';
+    if(window.FGscene) { FGscene.setData(null); FGscene.setLevel(m); }
+    document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+    document.getElementById('packetState').textContent='Mode démo';
+    addDemoEvent(m, d.fn, m==='NORMAL'?'✓':m==='VIGILANCE'?'!':'⚠');
+  }
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{window.FGdemo=true;setAuto(false);setMode(b.dataset.mode);});
+  function setAuto(v) {
+    auto=v; document.getElementById('auto').textContent=v?'Activé':'Désactivé';
+    document.getElementById('auto').classList.toggle('active',v);
+    if(timer) clearInterval(timer);
+    if(v) timer=setInterval(()=>{const a=['NORMAL','VIGILANCE','ALERTE','DANGER'];setMode(a[(a.indexOf(mode)+1)%a.length]);},4500);
+  }
+  document.getElementById('auto').onclick=()=>{window.FGdemo=true;setAuto(!auto);};
+  window.FG={setAuto};
+})();
+</script>
+<script src="/scene.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+cat > extract.py <<'EOF'
+import re, sys, os
+txt = open(sys.argv[1], encoding='utf-8').read()
+out = sys.argv[2] if len(sys.argv) > 2 else 'forestguard_out'
+for m in re.finditer(r'<!-- FILE: ([\w./-]+) -->\n```\w*\n(.*?)\n```\n', txt, re.S):
+    p = os.path.join(out, m.group(1)); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(m.group(2) + '\n'); print(p)
+EOF
+python3 extract.py ForestGuard_Code_Complet.md forestguard_out Le dossier forestguard_out contient server.js , package.json , public/ , views/ , deploy/ et esp32/ . Il manque seulement public/vendor/three.min.js (commande curl de la section 6).
+
+[Install]
+WantedBy=multi-user.target 6. Installation et utilisation Raspberry Pi (en root , depuis le dossier du projet) :

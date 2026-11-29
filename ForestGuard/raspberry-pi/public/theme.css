@@ -1,0 +1,38 @@
+/* Thème sombre ForestGuard (palette de la maquette 3D) */
+:root{--bg:#0A1A14;--surface:#0F261C;--surface2:#153427;--ink:#EAF3ED;--muted:#8FA89A;--line:#1f3d2f;-green:#2E9E57;--amber:#F2B705;--red:#E5383B;--shadow:0 8px 28px #00000066;color-scheme:dark}
+body{background:var(--bg);color:var(--ink)}
+aside{background:#07130e;border-right:1px solid var(--line)}
+.logo{border-color:var(--line)}.logo-mark{background:#1b5a3a}
+.nav-item:hover{background:#0f261c;color:#fff}
+.nav-item.selected{background:#16402b;color:#fff;box-shadow:inset 3px 0 0 var(--amber)}
+.date{background:var(--surface);color:var(--muted);border-color:var(--line)}
+.live{background:#16402b;color:#7be3a0}
+.card,.stat{background:var(--surface);border-color:var(--line)}
+.stat-icon,.event-icon{background:var(--surface2)}
+.card-head,.event,.log-line{border-color:var(--line)}
+.pill,.node-state{background:#16402b;color:#7be3a0}
+.node-info div{background:var(--surface2)}
+.signal{background:#1f3d2f}.signal i{background:var(--green)}
+.map-wrap{background:#0a1a14}
+.map-overlay,.map-caption{background:rgba(12,36,27,.9);border:1px solid var(--line);color:var(--ink)}
+.map-overlay span,.map-caption{color:var(--muted)}
+.map-tools button{background:rgba(12,36,27,.9);border-color:var(--line);color:#fff}
+.map-tools button:hover{border-color:var(--amber)}
+.mode{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.mode.active{background:#16402b;border-color:var(--green);color:#7be3a0}
+.mode[data-mode="VIGILANCE"].active{background:#3a3010;color:var(--amber);border-color:#7a6410}
+.mode[data-mode="ALERTE"].active,.mode[data-mode="DANGER"].active{background:#3b1517;color:#ff8083;bordercolor:#7a2a2d}
+.action{background:var(--green);color:#fff}.action.secondary{background:var(--surface2);color:#cfe3d6}
+.control-row span{color:#b7cdbf}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* La carte 3D occupe toute la hauteur de sa carte */
+.content>.card:first-child{display:flex;flex-direction:column}
+.content>.card:first-child .map-wrap{flex:1;min-height:430px;height:auto}
+@media(max-width:700px){.content>.card:first-child .map-wrap{min-height:330px}}
+/* Pages ajoutées par app.js (préfixe body pour passer devant ses styles) */
+body .tbl th,body .tbl td{border-color:var(--line)}
+body .frm input,body .frm select,body .tbl select{background:var(--surface2);color:var(--ink);border-color:var(-line)}
+body .kv div{background:var(--surface2)}
+body .b-NORMAL{background:#16402b;color:#7be3a0}body .b-VIGILANCE{background:#3a3010;color:#F2B705}
+body .b-ALERTE{background:#4a2410;color:#ff9a57}body .b-DANGER{background:#3b1517;color:#ff8083}
+body .danger{background:#3b1517!important;color:#ff8083!important}

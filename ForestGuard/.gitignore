@@ -1,0 +1,15 @@
+# PlatformIO / Arduino
+.pio/
+.vscode/
+**/secrets.h
+**/node_modules/
+
+# Raspberry Pi runtime data and credentials
+raspberry-pi/data/*
+!raspberry-pi/data/.gitkeep
+raspberry-pi/.env
+*.db
+*.db-shm
+*.db-wal
+*.log
+.DS_Store
