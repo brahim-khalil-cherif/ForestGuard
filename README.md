@@ -33,31 +33,8 @@
 
 ---
 
-## 🖥️ 02. SCREENSHOTS
+surement history with CSV export, and the alerts list</i></p>
 
-<p align="center">
-  <img src="docs/images/02_dashboard_normal.png" width="49%" alt="Dashboard, normal state"/>
-  <img src="docs/images/03_dashboard_danger.png" width="49%" alt="Dashboard, danger state"/>
-</p>
-
-<p align="center"><i>The control center: all clear (left) and fire danger (right)</i></p>
-
-<p align="center">
-  <img src="docs/images/04_historique.png" width="49%" alt="Measurement history"/>
-  <img src="docs/images/05_alertes.png" width="49%" alt="Alerts page"/>
-</p>
-
-<p align="center"><i>Measurement history with CSV export, and the alerts list</i></p>
-
-<p align="center">
-  <img src="docs/images/01_connexion.png" width="32%" alt="Login page"/>
-  <img src="docs/images/06_utilisateurs.png" width="32%" alt="User management"/>
-  <img src="docs/images/07_esp32_page_locale.png" width="32%" alt="ESP32 local page"/>
-</p>
-
-<p align="center"><i>Secure login, user management, and the local page served by the ESP32</i></p>
-
----
 
 ## ⚙️ 03. HOW IT WORKS
 
